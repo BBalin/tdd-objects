@@ -12,6 +12,7 @@
  */
 export function getCohort(student) {
   // TODO
+  return student.cohort;
 }
 
 /**
@@ -31,6 +32,10 @@ export function getCohort(student) {
  */
 export function sortStudents(studentA, studentB) {
   // TODO
+  if (studentA.name <= studentB.name) {
+    return studentA;
+  }
+  return studentB;
 }
 
 /**
@@ -48,6 +53,8 @@ export function sortStudents(studentA, studentB) {
  */
 export function makeFlag(color, icon) {
   // TODO
+  const newFlag = { color: color, icon: icon };
+  return newFlag;
 }
 
 /**
@@ -64,6 +71,8 @@ export function makeFlag(color, icon) {
  */
 export function increment(count) {
   // TODO
+  count.value += 1;
+  return count;
 }
 
 /**
@@ -91,6 +100,10 @@ export function increment(count) {
  */
 export function getTaxicabDistance(from, to) {
   // TODO
+  const dx = Math.abs(to.x - from.x);
+  const dy = Math.abs(to.y - from.y);
+
+  return dx + dy;
 }
 
 /**
@@ -106,7 +119,16 @@ export function getTaxicabDistance(from, to) {
  * getHerbivores([{name: "Rabbit", isHerbivore: true}]); // [{name: "Rabbit", isHerbivore: true}]
  */
 export function getHerbivores(animals) {
-  // TODO
+  const herbivores = [];
+
+  for (let i = 0; i < animals.length; i++) {
+    const animal = animals[i];
+    if (animal.isHerbivore) {
+      herbivores.push(animal);
+    }
+  }
+
+  return herbivores;
 }
 
 /**
@@ -122,7 +144,22 @@ export function getHerbivores(animals) {
  * getCarnivoreNames([{name: "Wolf", isCarnivore: true}]); // ["Wolf"]
  */
 export function getCarnivoreNames(animals) {
-  // TODO
+  // const carnivores = [];
+  // for (let i = 0; i < animals.length; i++) {
+  //   const animal = animals[i];
+  //   if (animals.isCarnivore) {
+  //     carnivores.push(animal);
+  //   }
+  // }
+  // return carnivores;
+
+  const carnivores = [];
+  for (let animal of animals) {
+    if (animal.isCarnivore) {
+      carnivores.push(animal.name);
+    }
+  }
+  return carnivores;
 }
 
 /**
@@ -143,7 +180,12 @@ export function getCarnivoreNames(animals) {
  * getTotalCost([{name: "Notebook", quantity: 0, price: 5}]); // 0
  */
 export function getTotalCost(cart) {
-  // TODO
+  let cost = 0;
+
+  for (let i = 0; i < cart.length; i++) {
+    cost += cart[i].price * cart[i].quantity;
+  }
+  return cost;
 }
 
 /**
@@ -163,7 +205,11 @@ export function getTotalCost(cart) {
  * zip(["x"], ["x"]); // {x: "x"}
  */
 export function zip(keys, values) {
-  // TODO
+  const obj = {};
+  for (let i = 0; i < keys.length; i++) {
+    obj[keys[i]] = values[i];
+  }
+  return obj;
 }
 
 /**
@@ -179,5 +225,16 @@ export function zip(keys, values) {
  * countCharacters("aAa"); // {a: 2, A: 1}
  */
 export function countCharacters(word) {
-  // TODO
+  const count = {};
+
+  for (let i = 0; i < word.length; i++) {
+    const character = word[i];
+    if (count[character] === undefined) {
+      count[character] = 1;
+    } else {
+      count[character] += 1;
+    }
+  }
+
+  return count;
 }
